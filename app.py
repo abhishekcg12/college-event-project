@@ -70,7 +70,7 @@ def register(event_id):
 
 @app.route('/view_registrations')
 def view_registrations():
-        if request.args.get('password')!='abhi143': return 'Admin Only'
+    if request.args.get('password')!='abhi143': return 'Admin Only'
     html = STYLE + "<h1>Registered Students List</h1>"
     html += "<center><a class='btn' href='/'>Back to Home</a></center><br>"
     if len(registrations) == 0:
