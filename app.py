@@ -103,5 +103,23 @@ def certificate(name, usn, event):
     </html>
     '''
 
+@app.route('/get_certificate', methods=['GET','POST'])
+def get_certificate():
+    if request.method == 'POST':
+        usn = request.form['usn'].strip().lower()
+        html = STYLE + "<div class='card'><h2>Your Certificate</h2>"
+        found = False
+        for r in registrations:
+            if r['usn'].lower() == usn:
+                found = True
+                html += f"<p>{r['name']} - {r['sport']}</p><a class='btn' href='/certificate/{r['name']}/{r['usn']}/{r['sport']}'>Download Certificate</a><br><br>"
+        if not found:
+            html += "<p>USN not found. Register first.</p>"
+        html += "<a class='btn' href='/'>Go Home</a></div>"
+        return html
+    return STYLE + """<div class='card'><h1>Download Certificate</h1>
+    <form method='POST'>Enter Your USN: <br>
+    <input type='text' name='usn' required><br><br>
+    <button type='submit'>Get Certificate</button></form></div>"""
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)  
